@@ -4,10 +4,14 @@ import ActiveRecord.Driver;
 
 public class ShiftManagementService {
     public void enrollDriverToShift(Driver driver, Shift shift) {
-        if (!driver.isActive()) {
-            throw new IllegalStateException("Нельзя записать неактивного водителя.");
+        try {
+            if (!driver.isActive()) {
+                throw new IllegalStateException("Нельзя записать неактивного водителя.");
+            }
+            System.out.println("Водитель " + driver.getFullName() + " записан на смену " + shift);
+        } catch (IllegalStateException e) {
+            System.err.println("Ошибка при записи водителя на смену: " + e.getMessage());
         }
-        System.out.println("Водитель " + driver.getFullName() + " записан на смену " + shift);
     }
 
     public void assignOrderToShift(Order order, Shift shift) {
